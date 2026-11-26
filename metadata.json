@@ -1,0 +1,6 @@
+{
+  "name": "CC Coin Earning",
+  "description": "Free Fire esports tournament, real-time wallet, referral rewards, and admin management platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

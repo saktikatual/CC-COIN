@@ -1,0 +1,379 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered esports player profile, balances, stats, and account ban state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "email": { "type": "string" },
+        "freeFireUid": { "type": "string" },
+        "phone": { "type": "string" },
+        "upiId": { "type": "string" },
+        "referralCode": { "type": "string" },
+        "referredBy": { "type": "string" },
+        "avatarUri": { "type": "string" },
+        "walletBalance": { "type": "number" },
+        "promoBalance": { "type": "number" },
+        "totalDeposits": { "type": "number" },
+        "totalWithdrawals": { "type": "number" },
+        "totalEarnings": { "type": "number" },
+        "referralEarnings": { "type": "number" },
+        "matchesPlayed": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "kills": { "type": "integer" },
+        "referralCount": { "type": "integer" },
+        "bannedAccount": { "type": "boolean" },
+        "banReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "username", "email", "freeFireUid", "phone", "upiId",
+        "referralCode", "walletBalance", "promoBalance", "totalDeposits",
+        "totalWithdrawals", "totalEarnings", "referralEarnings",
+        "matchesPlayed", "wins", "kills", "referralCount", "bannedAccount",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "UidRegistry": {
+      "title": "UidRegistry",
+      "description": "Unique Free Fire UID registry preventing multi-account UID sharing and enforcing UID bans.",
+      "type": "object",
+      "properties": {
+        "freeFireUid": { "type": "string" },
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "bannedUid": { "type": "boolean" },
+        "banReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["freeFireUid", "userId", "username", "bannedUid", "createdAt", "updatedAt"]
+    },
+    "ReferralCode": {
+      "title": "ReferralCode",
+      "description": "Public referral code index mapping a code to its owner UID.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "ownerUserId": { "type": "string" },
+        "ownerUsername": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "ownerUserId", "ownerUsername", "createdAt"]
+    },
+    "ReferralRecord": {
+      "title": "ReferralRecord",
+      "description": "Immutable referral payout record keyed by referee UID to prevent duplicate or self referrals.",
+      "type": "object",
+      "properties": {
+        "referrerUserId": { "type": "string" },
+        "refereeUserId": { "type": "string" },
+        "refereeUsername": { "type": "string" },
+        "referralCode": { "type": "string" },
+        "rewardAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["credited"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referrerUserId", "refereeUserId", "refereeUsername", "referralCode", "rewardAmount", "status", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized administrator allowlist document.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "createdAt"]
+    },
+    "AdminPinSecret": {
+      "title": "AdminPinSecret",
+      "description": "Server-protected SHA-256 hash of the admin security PIN.",
+      "type": "object",
+      "properties": {
+        "pinHash": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pinHash", "updatedAt"]
+    },
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Platform configuration for admin UPI, bank details, limits, and support links.",
+      "type": "object",
+      "properties": {
+        "adminUpiId": { "type": "string" },
+        "adminUpiName": { "type": "string" },
+        "bankDetails": { "type": "string" },
+        "minDeposit": { "type": "number" },
+        "maxDeposit": { "type": "number" },
+        "minWithdrawal": { "type": "number" },
+        "maxWithdrawal": { "type": "number" },
+        "supportPhone": { "type": "string" },
+        "whatsappSupportUrl": { "type": "string" },
+        "whatsappChannelUrl": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "adminUpiId", "adminUpiName", "bankDetails",
+        "minDeposit", "maxDeposit", "minWithdrawal", "maxWithdrawal",
+        "supportPhone", "whatsappSupportUrl", "whatsappChannelUrl", "updatedAt"
+      ]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "Free Fire tournament listing across Battle Royale, Clash Squad, and Lone Wolf.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["BATTLE_ROYALE", "CLASH_SQUAD", "LONE_WOLF"] },
+        "mode": { "type": "string" },
+        "entryFee": { "type": "number" },
+        "prizePool": { "type": "number" },
+        "winnerReward": { "type": "number" },
+        "perKillReward": { "type": "number" },
+        "totalSlots": { "type": "integer" },
+        "joinedCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["UPCOMING", "OPEN", "LIVE", "FULL", "COMPLETED", "CANCELLED"] },
+        "matchTimeMillis": { "type": "integer" },
+        "mapName": { "type": "string" },
+        "rulesSummary": { "type": "string" },
+        "roomPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title", "category", "mode", "entryFee", "prizePool", "winnerReward",
+        "perKillReward", "totalSlots", "joinedCount", "status",
+        "matchTimeMillis", "mapName", "rulesSummary", "roomPublished",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "TournamentSlot": {
+      "title": "TournamentSlot",
+      "description": "Player slot booking keyed by userId inside a tournament.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "freeFireUid": { "type": "string" },
+        "slotNumber": { "type": "integer" },
+        "entryFee": { "type": "number" },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "userId", "username", "freeFireUid", "slotNumber", "entryFee", "joinedAt"]
+    },
+    "SlotNumberLock": {
+      "title": "SlotNumberLock",
+      "description": "Slot number uniqueness lock inside a tournament.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "slotNumber": { "type": "integer" },
+        "userId": { "type": "string" },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "slotNumber", "userId", "joinedAt"]
+    },
+    "RoomCredentials": {
+      "title": "RoomCredentials",
+      "description": "Private Free Fire custom room ID and password visible only to joined players and admins.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "roomId": { "type": "string" },
+        "roomPassword": { "type": "string" },
+        "notes": { "type": "string" },
+        "publishedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "roomId", "roomPassword", "notes", "publishedAt"]
+    },
+    "JoinHistory": {
+      "title": "JoinHistory",
+      "description": "Permanent tournament join record for player and admin audit history.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "tournamentTitle": { "type": "string" },
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "freeFireUid": { "type": "string" },
+        "slotNumber": { "type": "integer" },
+        "entryFee": { "type": "number" },
+        "status": { "type": "string", "enum": ["CONFIRMED", "CANCELLED", "COMPLETED"] },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "tournamentTitle", "userId", "username", "freeFireUid", "slotNumber", "entryFee", "status", "joinedAt"]
+    },
+    "DepositRequest": {
+      "title": "DepositRequest",
+      "description": "UPI QR coin deposit and UTR submission pending admin verification.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "amount": { "type": "number" },
+        "utrNumber": { "type": "string" },
+        "adminUpiId": { "type": "string" },
+        "upiUri": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "expiresAtMillis": { "type": "integer" },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "amount", "utrNumber", "adminUpiId", "upiUri", "status", "expiresAtMillis", "createdAt", "updatedAt"]
+    },
+    "WithdrawalRequest": {
+      "title": "WithdrawalRequest",
+      "description": "UPI withdrawal payout request managed by admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "upiId": { "type": "string" },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["PENDING", "PROCESSING", "SUCCESSFUL", "REJECTED"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "upiId", "amount", "status", "createdAt", "updatedAt"]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Immutable financial transaction ledger entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["DEPOSIT", "WITHDRAWAL", "ENTRY_FEE", "WINNINGS", "REFERRAL", "ADMIN_ADJUSTMENT"] },
+        "amount": { "type": "number" },
+        "balanceType": { "type": "string", "enum": ["WALLET", "PROMO"] },
+        "status": { "type": "string", "enum": ["PENDING", "PROCESSING", "SUCCESSFUL", "REJECTED"] },
+        "description": { "type": "string" },
+        "referenceId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "amount", "balanceType", "status", "description", "referenceId", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative action audit log.",
+      "type": "object",
+      "properties": {
+        "adminId": { "type": "string" },
+        "adminEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "targetUserId": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminId", "adminEmail", "action", "targetUserId", "details", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Global platform and tournament announcement.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "priority": { "type": "string", "enum": ["INFO", "URGENT", "TOURNAMENT"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "priority", "active", "createdAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "User-scoped live notification entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "category": { "type": "string", "enum": ["MATCH", "ROOM", "WALLET", "REFERRAL", "BAN", "SYSTEM"] },
+        "readFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "category", "readFlag", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Player profiles isolated by userId or admin access."
+    },
+    "/uidRegistry/{freeFireUid}": {
+      "schema": { "$ref": "#/entities/UidRegistry" },
+      "description": "Global Free Fire UID uniqueness and ban registry."
+    },
+    "/referralCodes/{code}": {
+      "schema": { "$ref": "#/entities/ReferralCode" },
+      "description": "Referral code lookup table."
+    },
+    "/referrals/{refereeUid}": {
+      "schema": { "$ref": "#/entities/ReferralRecord" },
+      "description": "One-time referral reward records keyed by referee UID."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorized admin accounts."
+    },
+    "/adminSecrets/{secretId}": {
+      "schema": { "$ref": "#/entities/AdminPinSecret" },
+      "description": "Admin-only PIN hash secret."
+    },
+    "/appConfig/{configId}": {
+      "schema": { "$ref": "#/entities/AppConfig" },
+      "description": "Publicly readable platform UPI, limit, and support settings."
+    },
+    "/tournaments/{tournamentId}": {
+      "schema": { "$ref": "#/entities/Tournament" },
+      "description": "Tournament catalog and live player counts."
+    },
+    "/tournaments/{tournamentId}/slots/{slotUserId}": {
+      "schema": { "$ref": "#/entities/TournamentSlot" },
+      "description": "Booked slots keyed by userId."
+    },
+    "/tournaments/{tournamentId}/slotNumbers/{slotNum}": {
+      "schema": { "$ref": "#/entities/SlotNumberLock" },
+      "description": "Atomic lock per slot number in a tournament."
+    },
+    "/tournaments/{tournamentId}/roomCredentials/{docId}": {
+      "schema": { "$ref": "#/entities/RoomCredentials" },
+      "description": "Private Room ID and Password restricted to joined players and admins."
+    },
+    "/joinHistory/{joinId}": {
+      "schema": { "$ref": "#/entities/JoinHistory" },
+      "description": "Permanent tournament join audit history."
+    },
+    "/depositRequests/{depositId}": {
+      "schema": { "$ref": "#/entities/DepositRequest" },
+      "description": "UPI deposit and UTR verification requests."
+    },
+    "/withdrawalRequests/{withdrawalId}": {
+      "schema": { "$ref": "#/entities/WithdrawalRequest" },
+      "description": "Player withdrawal payout requests."
+    },
+    "/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/WalletTransaction" },
+      "description": "Financial ledger records."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable admin audit logs."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Global platform announcements."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "User-scoped live notifications."
+    }
+  }
+}
